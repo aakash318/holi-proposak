@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Holi Proposal 💖</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      color: #fff;
+      padding-top: 100px;
+      overflow: hidden;S
+    }
+    button {
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #yes { background-color: #ff4d6d; color: white; }
+    #no { background-color: #555; color: white; position: relative; }
+    #message { margin-top: 20px; font-size: 20px; }
+  </style>
+</head>
+<body>
+
+  <h1>Anushka 💖</h1>
+  <h2>Will you be my Radha this Holi? 🎨🌸</h2>
+
+  <p id="message">
+    Holi ke rang tabhi complete honge,<br>
+    jab tum meri Radha banogi 💕
+  </p>
+
+  <button id="yes" onclick="yesClicked()">YES 💖</button>
+  <button id="no" onclick="moveButton()">NO 😢</button>
+
+  <script>
+    let noClicks = 0;
+
+    const cuteMessages = [
+      "Are you sure? 😢",
+      "I'll give you Dairy Milk 🍫",
+      "Okay fine... Burger treat 🍔",
+      "Movie date pakka 🎬",
+      "Last chance 😭 I'll bring flowers 🌹"
+    ];
+
+    function yesClicked() {
+      alert("Yay! Radha Accepted 🌸💖");
+    }
+
+    function moveButton() {
+      const btn = document.getElementById("no");
+      const msg = document.getElementById("message");
+
+      if (noClicks < cuteMessages.length) {
+        msg.innerHTML = cuteMessages[noClicks];
+        noClicks++;
+      } else {
+        msg.innerHTML = "बस करो 😭 Please message me and say YES 💕";
+      }
+
+      // Move button to random position
+      btn.style.position = "absolute";
+      btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+      btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    }
+  </script>
+
+</body>
+</html>
